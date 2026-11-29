@@ -10,7 +10,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.92);backdro
 nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .logo{display:inline-flex;align-items:center;gap:14px;font-family:"Kalnia",serif;font-weight:300;font-size:19px;letter-spacing:.12em;text-transform:uppercase}
 .mark{height:34px;width:auto;color:var(--burgundy);flex:none}
-.back{font-size:15px;text-decoration:underline;text-underline-offset:6px}
+.back{font-size:15px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}.back span{transition:transform .2s}.back:hover span{transform:translateX(-4px)}
 .back:hover{color:var(--burgundy)}
 .intro{padding-top:clamp(48px,7vw,110px);padding-bottom:clamp(36px,4vw,60px)}
 .intro .crumb{font-size:14px;color:var(--ink-soft);margin-bottom:22px}
