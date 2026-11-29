@@ -38,7 +38,7 @@
 <script>
 (function(){var b=document.getElementById('back');var r=document.referrer;if(!r)return;try{var u=new URL(r);if(u.origin!==location.origin)return;
 var N={'all-work':'All work','identity':'Identity','illustration':'Illustration','social-media':'Social media','hand-drawn':'Hand-drawn','print-and-packaging':'Print and packaging','ai-visuals':'E-commerce and AI visuals'};
-var seg=u.pathname.split('/').pop().replace(/\.html$/,'');var lab=N[seg]||(seg===''||seg==='index'?'Home':null);if(!lab)return;
+var seg=u.pathname.split('/').pop().replace(/\.html$/,'');var lab=N[seg]||(seg===''||seg==='index'?'Home':'Back');
 b.lastChild.textContent=' '+lab;b.href=r;b.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back()}})}catch(e){}})();
 </script>
 
