@@ -28,7 +28,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .intro h1{font-family:"Marcellus",serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:1.02;font-size:clamp(48px,7.5vw,116px)}
 .intro p{font-size:clamp(17px,1.35vw,20px);max-width:34em;margin-top:22px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,3vw,44px)}
-.fl{height:44px;padding:0 20px;border:1px solid rgba(43,20,15,.3);font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.fl{display:inline-flex;align-items:center;text-decoration:none;height:44px;padding:0 20px;border:1px solid rgba(43,20,15,.3);font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .fl:hover{border-color:var(--ink)}
 .fl[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .count{font-size:14px;color:var(--ink-soft);margin-top:14px}
@@ -97,7 +97,7 @@ dialog::backdrop{background:rgba(43,20,15,.4)}
 <section class="wrap intro">
 <h1>All work</h1>
 <p>Identities, hand-drawn logos, illustration, social media, print and packaging, and product page visuals. The longer stories are in the full case studies; everything else opens right here.</p>
-<div class="filters" role="group" aria-label="Filter projects"><button type="button" class="fl" data-f="all" aria-pressed="true">All</button><button type="button" class="fl" data-f="identity" aria-pressed="false">Identity</button><button type="button" class="fl" data-f="illus" aria-pressed="false">Illustration</button><button type="button" class="fl" data-f="social" aria-pressed="false">Social media</button><button type="button" class="fl" data-f="hand" aria-pressed="false">Hand-drawn</button><button type="button" class="fl" data-f="print" aria-pressed="false">Print and packaging</button><button type="button" class="fl" data-f="ai" aria-pressed="false">E-commerce and AI visuals</button></div>
+<div class="filters" role="group" aria-label="Filter projects"><a class="fl" href="all-work" data-f="all" aria-pressed="true">All</a><a class="fl" href="identity" data-f="identity" aria-pressed="false">Identity</a><a class="fl" href="illustration" data-f="illus" aria-pressed="false">Illustration</a><a class="fl" href="social-media" data-f="social" aria-pressed="false">Social media</a><a class="fl" href="hand-drawn" data-f="hand" aria-pressed="false">Hand-drawn</a><a class="fl" href="print-and-packaging" data-f="print" aria-pressed="false">Print and packaging</a><a class="fl" href="ai-visuals" data-f="ai" aria-pressed="false">E-commerce and AI visuals</a></div>
 <p class="count" id="count" aria-live="polite"></p>
 </section>
 <section class="wrap"><ul class="grid" id="grid">
@@ -145,8 +145,12 @@ var ORDER=Object.keys(DATA);
 var grid=document.getElementById('grid'),cards=[].slice.call(grid.children),count=document.getElementById('count');
 var fbtns=[].slice.call(document.querySelectorAll('.fl'));
 function filter(f){var n=0;cards.forEach(function(c){var on=f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1;c.hidden=!on;if(on)n++});fbtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});count.textContent=n+(n===1?' project':' projects');}
-fbtns.forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
-var qf=new URLSearchParams(location.search).get('f');filter(fbtns.some(function(b){return b.dataset.f===qf})?qf:'all');
+var TITLES={"all": "All work \u00b7 Anastasiia Pushkar", "identity": "Identity \u00b7 Anastasiia Pushkar", "illus": "Illustration \u00b7 Anastasiia Pushkar", "social": "Social media \u00b7 Anastasiia Pushkar", "hand": "Hand-drawn \u00b7 Anastasiia Pushkar", "print": "Print and packaging \u00b7 Anastasiia Pushkar", "ai": "E-commerce and AI visuals \u00b7 Anastasiia Pushkar"};
+function setT(f){document.title=TITLES[f]}
+fbtns.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();filter(b.dataset.f);setT(b.dataset.f);if(location.protocol!=='file:')history.pushState({f:b.dataset.f},'',b.getAttribute('href'))})});
+function fromPath(){var seg=location.pathname.split('/').pop().replace(/\.html$/,'');var b=fbtns.filter(function(x){return x.getAttribute('href')===seg})[0];return b?b.dataset.f:null}
+var qf=new URLSearchParams(location.search).get('f');var start=fbtns.some(function(b){return b.dataset.f===qf})?qf:(fromPath()||'all');filter(start);setT(start);
+window.addEventListener('popstate',function(){var f=fromPath()||'all';filter(f);setT(f)});
 var dlg=document.getElementById('viewer'),cur=null,lastFocus=null;
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function img(src,alt,w,h){var i=document.createElement('img');i.src=src;i.alt=alt;i.width=w;i.height=h;i.loading='lazy';i.decoding='async';return i}
