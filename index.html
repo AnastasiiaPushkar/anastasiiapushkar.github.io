@@ -62,9 +62,8 @@
   .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,110px);align-items:end;padding-top:clamp(40px,7vw,110px);padding-bottom:clamp(70px,9vw,140px)}
   .hero h1{font-size:clamp(46px,6.6vw,108px);margin:28px 0 34px}
   .h-last{position:relative;display:inline-block;white-space:nowrap}
-  .hero-stamp{position:absolute;left:calc(100% + .1em);top:50%;width:1.75em;height:auto;transform:translateY(-72%) rotate(-9deg);opacity:0;pointer-events:none;animation:stampIn .9s cubic-bezier(.2,.9,.25,1.15) 1s forwards}
-  @media (max-width:600px){.hero h1{position:relative}.h-last{position:static}.hero-stamp{left:auto;right:0;top:auto;bottom:-.3em;width:1.9em}}
-  @keyframes stampIn{0%{opacity:0;transform:translateY(-72%) rotate(-24deg) scale(1.45);filter:blur(2px)}55%{opacity:1;filter:blur(0)}75%{transform:translateY(-72%) rotate(-7deg) scale(.96)}100%{opacity:1;transform:translateY(-72%) rotate(-9deg) scale(1)}}
+  .hero-stamp{position:absolute;left:calc(100% - .55em);top:50%;width:1.6em;mix-blend-mode:multiply;height:auto;transform:translateY(-58%) rotate(-9deg);opacity:0;pointer-events:none;animation:stampIn .9s cubic-bezier(.2,.9,.25,1.15) 1s forwards}
+  @keyframes stampIn{0%{opacity:0;transform:translateY(-58%) rotate(-24deg) scale(1.45);filter:blur(2px)}55%{opacity:1;filter:blur(0)}75%{transform:translateY(-58%) rotate(-7deg) scale(.96)}100%{opacity:1;transform:translateY(-58%) rotate(-9deg) scale(1)}}
   .sign{font-family:"Pinyon Script",cursive;color:var(--burgundy);font-size:clamp(46px,5vw,76px);line-height:1;display:inline-block;clip-path:inset(0 100% 0 0);animation:write 2.2s cubic-bezier(.6,.05,.3,1) .4s forwards}
   @keyframes write{to{clip-path:inset(0 0 0 0)}}
   .hero .lead{margin-bottom:40px}
