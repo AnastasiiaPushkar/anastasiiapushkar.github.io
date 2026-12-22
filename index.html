@@ -199,7 +199,11 @@
   @media (max-width:680px){.contact-form .row2{grid-template-columns:1fr}}
   footer{padding:80px 0 44px}
   .lockup{display:block;width:min(360px,78%);height:auto;margin:0 auto 64px;color:var(--ink)}
-  .stamp{display:block;width:150px;height:auto;margin:0 auto 30px;color:var(--paper);transform:rotate(-8deg)}
+  .stamp{display:block;width:225px;height:auto;margin:clamp(-50px,-3vw,-20px) auto 44px;color:var(--paper);transform:rotate(-8deg)}
+  .js .stamp{opacity:0;transform:rotate(-24deg) scale(1.45)}
+  .js .stamp.in{animation:stampIn .9s cubic-bezier(.2,.9,.25,1.15) forwards}
+  @keyframes stampIn{0%{opacity:0;transform:rotate(-24deg) scale(1.45);filter:blur(2px)}55%{opacity:1;filter:blur(0)}75%{transform:rotate(-6deg) scale(.96)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+  @media (max-width:600px){.stamp{width:170px}}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:14px}
   .foot ul{display:flex;gap:28px;list-style:none}
   .foot a:hover{color:var(--burgundy)}
@@ -228,6 +232,7 @@
     .section-head{flex-direction:column;align-items:start}
   }
   @media (prefers-reduced-motion:reduce){
+    .js .stamp{opacity:1;transform:rotate(-8deg);animation:none}
     html{scroll-behavior:auto}
     .sign{animation:none;clip-path:none}
     *{transition:none!important}
@@ -560,6 +565,10 @@
   document.getElementById('moodMail').addEventListener('click',function(){if(!current)return;var n=(nameIn.value||'').trim();if(n)document.getElementById('cfBrand').value=n;var sm=summary();document.getElementById('cfMood').value=sm.replace(/\n/g,' | ');document.getElementById('cfMsg').value=sm+'\n\nAbout my project: ';setTimeout(function(){var t=document.getElementById('cfMsg');try{t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}catch(e){}},700)});
   (function(){var q=new URLSearchParams(location.search);var w=(q.get('w')||'').split(',').filter(function(x){return WORDS.indexOf(x)>-1}).slice(0,3);if(w.length!==3)return;if(q.get('n'))nameIn.value=q.get('n').slice(0,28);Array.prototype.forEach.call(chips.children,function(b){if(w.indexOf(b.textContent)>-1){chosen.push(b.textContent);b.setAttribute('aria-pressed','true')}});update();var r=document.getElementById('result');r.hidden=false;rank();var mi=-1;ranked.forEach(function(x,k){if(x.id===q.get('m'))mi=k});if(mi>-1){ri=mi}render(false);r.classList.add('show');setTimeout(function(){r.scrollIntoView({block:'start'})},300)})();
 })();
+</script>
+<script>
+(function(){var st=document.querySelector('.cta .stamp');if(!st||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){st.classList.add('in');io.disconnect()}})},{threshold:.6});io.observe(st)})();
 </script>
 </body>
 </html>
